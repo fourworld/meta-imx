@@ -38,7 +38,6 @@ export SDKTARGETSYSROOT = "${STAGING_DIR_HOST}"
 SOLIBS = ".so"
 FILES_SOLIBSDEV = ""
 
-#workaround for do_package_qa buildpaths error
-INSANE_SKIP:${PN} += "buildpaths"
-
 FILES:${PN} += "${datadir}/vulkan"
+
+INSANE_SKIP:${PN} += "buildpaths"
