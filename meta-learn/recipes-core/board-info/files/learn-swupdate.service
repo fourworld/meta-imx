@@ -1,0 +1,13 @@
+[Unit]
+Description=Learn SWUpdate configuration service
+After=systemd-journald.service
+Before=swupdate.service
+
+[Service]
+Type=oneshot
+ExecStart=/etc/learn-swupdate.sh
+RemainAfterExit=yes
+KillMode=mixed
+
+[Install]
+WantedBy=multi-user.target
