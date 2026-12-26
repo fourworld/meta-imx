@@ -1,0 +1,5 @@
+# UBOOT_SRC = "git://github.com/fourworld/uboot-imx.git;protocol=https"
+UBOOT_SRC = "git://${HOME}/project/hub/uboot-imx;protocol=file"
+SRCBRANCH = "lf_v2025.04-learn"
+# SRCREV = "<粘贴 U-Boot fork 的 40 位提交号>"
+SRCREV = "${AUTOREV}"
