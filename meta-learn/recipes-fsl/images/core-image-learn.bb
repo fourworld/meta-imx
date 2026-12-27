@@ -15,18 +15,18 @@ IMAGE_INSTALL += " \
 	u-boot-imx-env \
 	libubootenv \
 	libubootenv-bin \
-	uboot-env-learn \
-	systemd-config-learn \
+	uboot-env \
+	systemd-config \
 "
 
 # ===== 批次 2：网络调试（按需启用） =====
 # IMAGE_INSTALL += "tcpdump iperf3"
 
-# ===== 批次 3：Wi-Fi（有 Wi-Fi 模块时启用；auto-wifi-learn 已创建） =====
-# IMAGE_INSTALL += "auto-wifi-learn hostapd"
+# ===== 批次 3：Wi-Fi（有 Wi-Fi 模块时启用；auto-wifi 已创建） =====
+# IMAGE_INSTALL += "auto-wifi hostapd"
 
-# ===== 批次 4：Quectel 4G PPP（有模块时启用；ppp-quectel-learn 已创建） =====
-# IMAGE_INSTALL += "ppp ppp-quectel-learn"
+# ===== 批次 4：Quectel 4G PPP（有模块时启用；ppp-quectel 已创建） =====
+# IMAGE_INSTALL += "ppp ppp-quectel"
 
 # ===== 批次 5：音视频/显示/触摸/串口测试（有对应硬件时启用） =====
 # IMAGE_INSTALL += "v4l-utils alsa-utils serialcheck libdrm-tests sqlite3"
@@ -35,23 +35,23 @@ IMAGE_INSTALL += " \
 # ===== 批次 6：系统工具（按需启用） =====
 # IMAGE_INSTALL += "tzdata"
 
-# ===== 批次 7：SWUpdate / A-B OTA（需要 OTA 时启用；board-info-learn 已创建） =====
-# IMAGE_INSTALL += "board-info-learn ${SWUPDATE}"
+# ===== 批次 7：SWUpdate / A-B OTA（需要 OTA 时启用；board-info 已创建） =====
+# IMAGE_INSTALL += "board-info ${SWUPDATE}"
 
 # ===== 批次 8：OP-TEE 示例（仅 OP-TEE 测试时启用；recipe 4.4.0） =====
 # IMAGE_INSTALL += "${OPTEE_TEST}"
 
-# ===== 批次 9：开机自启示例（可选；autorun-script-learn 已创建） =====
-# IMAGE_INSTALL += "autorun-script-learn"
+# ===== 批次 9：开机自启示例（可选；autorun-script 已创建） =====
+# IMAGE_INSTALL += "autorun-script"
 
 # ===== 批次 10：可选测试/演示 recipe（5.2.5~5.2.7 已跳过，recipe 尚未创建） =====
 # 等创建对应 recipe 后再取消注释：
-# IMAGE_INSTALL += "test-function-learn lvgl-demo-learn tools-learn"
+# IMAGE_INSTALL += "test-function-learn lvgl-learn tools-learn"
 
 # ===== SWUpdate / A-B OTA 包列表（默认不安装） =====
 # 变量本身只定义包列表，不会把包加入镜像；
 # 需要 OTA 功能时，取消上方“批次 7”的注释：
-#     IMAGE_INSTALL += "board-info-learn ${SWUPDATE}"
+#     IMAGE_INSTALL += "board-info ${SWUPDATE}"
 #
 # 启用条件：
 #   1) BBLAYERS 已包含 meta-swupdate 和 meta-swupdate-imx；
@@ -59,9 +59,9 @@ IMAGE_INSTALL += " \
 #      可用 bitbake-layers show-layers 确认；
 #   2) 目标机型的 MACHINEOVERRIDES 包含 mx9-nxp-bsp（imx93 已包含）；
 #      其他机型没有该 override，SWUPDATE 保持空字符串；
-#   3) board-info-learn 提供 /etc/swupdate.cfg、/etc/swu_public.pem、
+#   3) board-info 提供 /etc/swupdate.cfg、/etc/swu_public.pem、
 #      learn-swupdate.sh、learn-swupdate.service 等 OTA 运行时文件；
-#      板上 A/B 分区和 U-Boot 环境需按 5.2.4/4.11 配套设置。
+#      板上 A/B 分区和 U-Boot 环境需按 5.2.4/4.9 配套设置。
 SWUPDATE ?= ""
 SWUPDATE:mx9-nxp-bsp = "lua swupdate swupdate-www swupdate-progress swupdate-client swupdate-tools-ipc systemd-swusys json-c"
 
