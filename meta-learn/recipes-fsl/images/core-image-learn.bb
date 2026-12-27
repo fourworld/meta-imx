@@ -1,0 +1,83 @@
+require recipes-fsl/images/imx-image-core.bb
+
+# 可选：官方板级测试工具组（MYIR 主镜像启用；会拉入 ltp、gst-examples、
+# pipewire、tslib、libgpiod-tools 等较多包）。最小系统先不启用，
+# 需要运行 MYIR 同款测试工具时再取消注释。
+# IMAGE_FEATURES += " tools-testapps"
+
+# 官方 recipe 用 ${DOCKER} 安装 docker；MYIR 主镜像没有 docker，
+# 这里在 mx9 上把 DOCKER 变量清空，使 ${DOCKER} 展开为空。
+DOCKER:mx9-nxp-bsp = ""
+IMAGE_INSTALL:remove = "imx-test"
+
+# ===== 批次 1：基础环境 / U-Boot env（当前最小系统启用） =====
+IMAGE_INSTALL += " \
+	u-boot-imx-env \
+	libubootenv \
+	libubootenv-bin \
+	uboot-env-learn \
+	systemd-config-learn \
+"
+
+# ===== 批次 2：网络调试（按需启用） =====
+# IMAGE_INSTALL += "tcpdump iperf3"
+
+# ===== 批次 3：Wi-Fi（有 Wi-Fi 模块时启用；auto-wifi-learn 已创建） =====
+# IMAGE_INSTALL += "auto-wifi-learn hostapd"
+
+# ===== 批次 4：Quectel 4G PPP（有模块时启用；ppp-quectel-learn 已创建） =====
+# IMAGE_INSTALL += "ppp ppp-quectel-learn"
+
+# ===== 批次 5：音视频/显示/触摸/串口测试（有对应硬件时启用） =====
+# IMAGE_INSTALL += "v4l-utils alsa-utils serialcheck libdrm-tests sqlite3"
+# IMAGE_INSTALL += "tslib tslib-calibrate tslib-conf tslib-uinput tslib-tests"
+
+# ===== 批次 6：系统工具（按需启用） =====
+# IMAGE_INSTALL += "tzdata"
+
+# ===== 批次 7：SWUpdate / A-B OTA（需要 OTA 时启用；board-info-learn 已创建） =====
+# IMAGE_INSTALL += "board-info-learn ${SWUPDATE}"
+
+# ===== 批次 8：OP-TEE 示例（仅 OP-TEE 测试时启用；recipe 4.4.0） =====
+# IMAGE_INSTALL += "${OPTEE_TEST}"
+
+# ===== 批次 9：开机自启示例（可选；autorun-script-learn 已创建） =====
+# IMAGE_INSTALL += "autorun-script-learn"
+
+# ===== 批次 10：可选测试/演示 recipe（5.2.5~5.2.7 已跳过，recipe 尚未创建） =====
+# 等创建对应 recipe 后再取消注释：
+# IMAGE_INSTALL += "test-function-learn lvgl-demo-learn tools-learn"
+
+# ===== SWUpdate / A-B OTA 包列表（默认不安装） =====
+# 变量本身只定义包列表，不会把包加入镜像；
+# 需要 OTA 功能时，取消上方“批次 7”的注释：
+#     IMAGE_INSTALL += "board-info-learn ${SWUPDATE}"
+#
+# 启用条件：
+#   1) BBLAYERS 已包含 meta-swupdate 和 meta-swupdate-imx；
+#      2.4 的 imx-setup-release-learn.sh 会按目录存在自动加入，
+#      可用 bitbake-layers show-layers 确认；
+#   2) 目标机型的 MACHINEOVERRIDES 包含 mx9-nxp-bsp（imx93 已包含）；
+#      其他机型没有该 override，SWUPDATE 保持空字符串；
+#   3) board-info-learn 提供 /etc/swupdate.cfg、/etc/swu_public.pem、
+#      learn-swupdate.sh、learn-swupdate.service 等 OTA 运行时文件；
+#      板上 A/B 分区和 U-Boot 环境需按 5.2.4/4.11 配套设置。
+SWUPDATE ?= ""
+SWUPDATE:mx9-nxp-bsp = "lua swupdate swupdate-www swupdate-progress swupdate-client swupdate-tools-ipc systemd-swusys json-c"
+
+# ===== OP-TEE 示例包列表（默认不安装） =====
+# 变量本身只定义包列表，不会把包加入镜像；
+# 需要 OP-TEE 测试时，取消上方“批次 8”的注释：
+#     IMAGE_INSTALL += "${OPTEE_TEST}"
+#
+# 启用条件：
+#   1) BBLAYERS 已包含 meta-arm/meta-arm 等依赖层；
+#      meta-learn 已提供 optee-examples-learn（5.2.10，版本 4.4.0）；
+#   2) 目标机型的 MACHINEOVERRIDES 包含 mx9-nxp-bsp（imx93 已包含）；
+#      其他机型没有该 override，OPTEE_TEST 保持空字符串；
+#   3) lvm2、optee-test、python3-cryptography、optee-examples-learn、openssl
+#      仅在取消批次 8 注释后才会安装。
+OPTEE_TEST ?= ""
+OPTEE_TEST:mx9-nxp-bsp = "lvm2 optee-test python3-cryptography optee-examples-learn openssl"
+
+export IMAGE_BASENAME = "core-image-learn"
