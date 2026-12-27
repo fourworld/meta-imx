@@ -22,8 +22,13 @@ IMAGE_INSTALL += " \
 # ===== 批次 2：网络调试（按需启用） =====
 # IMAGE_INSTALL += "tcpdump iperf3"
 
-# ===== 批次 3：Wi-Fi（有 Wi-Fi 模块时启用；auto-wifi 已创建） =====
-# IMAGE_INSTALL += "auto-wifi hostapd"
+# ===== 批次 3：Wi-Fi（不采用 MYIR auto-wifi；驱动见 4.1.5.3） =====
+# 板载 WiFi 实际为 RTL8733BU（USB 0bda:b733），无主线驱动，需先在
+# Linux fork 移植 rtl8733bu；MACHINE_FEATURES 含 wifi 时基础包通常
+# 已带入 wpa-supplicant、iw、wireless-regdb，若未带入再显式安装：
+# IMAGE_INSTALL += "wpa-supplicant iw wireless-regdb"
+# 只有明确需要 AP 模式时才额外安装 hostapd：
+# IMAGE_INSTALL += "hostapd"
 
 # ===== 批次 4：Quectel 4G PPP（有模块时启用；ppp-quectel 已创建） =====
 # IMAGE_INSTALL += "ppp ppp-quectel"
