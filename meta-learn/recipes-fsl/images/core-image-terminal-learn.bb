@@ -117,13 +117,17 @@ IMAGE_FEATURES += " \
 # libubootenv：libubootenv 共享库；
 # libubootenv-bin：fw_printenv / fw_setenv 命令行工具，用于读写 U-Boot 环境；
 # uboot-env：本项目 recipe，安装 /etc/fw_env.config（U-Boot env 位置/偏移）；
-# systemd-config：本项目 recipe，安装看门狗和 NTP 的 systemd drop-in 配置。
+# systemd-config：本项目 recipe，安装看门狗和 NTP 的 systemd drop-in 配置；
+# wifi-config-learn：本项目 WiFi 模板，安装默认 wpa_supplicant 配置
+#   （SSID=name / password=password）、systemd-networkd wlan0 单元，
+#   并启用 wpa_supplicant@wlan0 与 regulatory 服务。
 IMAGE_INSTALL += " \
     u-boot-imx-env \
     libubootenv \
     libubootenv-bin \
     uboot-env \
     systemd-config \
+    wifi-config-learn \
 "
 
 # ===== 可选：X11/Wayland 图形和 CRRM 条件包（当前注释，不启用） =====
