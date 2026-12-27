@@ -3,6 +3,11 @@ DESCRIPTION = "Installs wpa_supplicant template, systemd-networkd wlan0 unit and
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302"
 
+# Site-specific defaults; override in local.conf if needed.
+LEARN_WIFI_SSID ?= "name"
+LEARN_WIFI_PSK ?= "password"
+LEARN_WIFI_COUNTRY ?= "CN"
+
 inherit systemd
 
 FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
@@ -21,12 +26,17 @@ do_install() {
 		${D}${sysconfdir}/systemd/network/
 
 	install -d ${D}${sysconfdir}/wpa_supplicant
-	install -m 0600 ${S}/wpa_supplicant-wlan0.conf \
-		${D}${sysconfdir}/wpa_supplicant/
+	sed -e 's|@LEARN_WIFI_SSID@|${LEARN_WIFI_SSID}|g' \
+		-e 's|@LEARN_WIFI_PSK@|${LEARN_WIFI_PSK}|g' \
+		${S}/wpa_supplicant-wlan0.conf \
+		> ${D}${sysconfdir}/wpa_supplicant/wpa_supplicant-wlan0.conf
+	chmod 0600 ${D}${sysconfdir}/wpa_supplicant/wpa_supplicant-wlan0.conf
 
 	install -d ${D}${systemd_system_unitdir}
-	install -m 0644 ${S}/learn-wifi-regdom.service \
-		${D}${systemd_system_unitdir}/
+	sed -e 's|@LEARN_WIFI_COUNTRY@|${LEARN_WIFI_COUNTRY}|g' \
+		${S}/learn-wifi-regdom.service \
+		> ${D}${systemd_system_unitdir}/learn-wifi-regdom.service
+	chmod 0644 ${D}${systemd_system_unitdir}/learn-wifi-regdom.service
 
 	install -d ${D}${sysconfdir}/systemd/system/multi-user.target.wants
 	ln -sf ${systemd_system_unitdir}/wpa_supplicant@wlan0.service \

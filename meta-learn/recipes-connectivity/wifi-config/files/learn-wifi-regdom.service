@@ -1,12 +1,12 @@
 [Unit]
-Description=Load WiFi regulatory database and set CN country code
+Description=Load WiFi regulatory database and set country code
 Before=wpa_supplicant@wlan0.service
 After=local-fs.target
 
 [Service]
 Type=oneshot
 ExecStart=-/usr/sbin/iw reg reload
-ExecStart=-/usr/sbin/iw reg set CN
+ExecStart=-/usr/sbin/iw reg set @LEARN_WIFI_COUNTRY@
 RemainAfterExit=yes
 
 [Install]
