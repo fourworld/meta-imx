@@ -44,9 +44,12 @@ IMAGE_INSTALL += " \
 # ===== 批次 9：开机自启示例（可选；autorun-script 已创建） =====
 # IMAGE_INSTALL += "autorun-script"
 
-# ===== 批次 10：可选测试/演示 recipe（5.2.5~5.2.7 已跳过，recipe 尚未创建） =====
-# 等创建对应 recipe 后再取消注释：
-# IMAGE_INSTALL += "test-function-learn lvgl-learn tools-learn"
+# ===== 批次 10：可选测试/演示 recipe =====
+# lvgl-learn、test-function-learn 已创建；tools-learn 暂不创建。
+# 需要对应功能时再按需取消注释：
+# IMAGE_INSTALL += "lvgl-learn"
+# IMAGE_INSTALL += "test-function-learn"
+# IMAGE_INSTALL += "tools-learn"   # 需先按 5.2.7 创建 recipe
 
 # ===== SWUpdate / A-B OTA 包列表（默认不安装） =====
 # 变量本身只定义包列表，不会把包加入镜像；
