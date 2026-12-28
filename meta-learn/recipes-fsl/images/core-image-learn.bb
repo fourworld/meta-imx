@@ -31,8 +31,8 @@ IMAGE_INSTALL += "wifi-config-learn"
 # 只有明确需要 AP 模式时才额外安装 hostapd：
 # IMAGE_INSTALL += "hostapd"
 
-# ===== 批次 4：Quectel 4G PPP（有模块时启用；ppp-quectel 已创建） =====
-# IMAGE_INSTALL += "ppp ppp-quectel"
+# ===== 批次 4：Quectel 4G PPP（不采用；无硬件模组，ppp-quectel 已删除） =====
+# 如后续提供并验证 Quectel 模组，再按需重新启用 ppp/ppp-quectel。
 
 # ===== 批次 5：音视频/显示/触摸/串口测试（有对应硬件时启用） =====
 # IMAGE_INSTALL += "v4l-utils alsa-utils serialcheck libdrm-tests sqlite3"
