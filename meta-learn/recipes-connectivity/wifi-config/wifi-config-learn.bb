@@ -7,6 +7,10 @@ LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda
 LEARN_WIFI_SSID ?= "name"
 LEARN_WIFI_PSK ?= "password"
 LEARN_WIFI_COUNTRY ?= "CN"
+LEARN_WIFI_HIDDEN ?= "0"
+LEARN_WIFI_KEY_MGMT ?= ""
+LEARN_WIFI_IEEE80211W ?= "0"
+LEARN_WIFI_SAE_PWE ?= ""
 
 inherit systemd
 
@@ -26,11 +30,25 @@ do_install() {
 		${D}${sysconfdir}/systemd/network/
 
 	install -d ${D}${sysconfdir}/wpa_supplicant
+	WPA_CONF=${D}${sysconfdir}/wpa_supplicant/wpa_supplicant-wlan0.conf
 	sed -e 's|@LEARN_WIFI_SSID@|${LEARN_WIFI_SSID}|g' \
 		-e 's|@LEARN_WIFI_PSK@|${LEARN_WIFI_PSK}|g' \
-		${S}/wpa_supplicant-wlan0.conf \
-		> ${D}${sysconfdir}/wpa_supplicant/wpa_supplicant-wlan0.conf
-	chmod 0600 ${D}${sysconfdir}/wpa_supplicant/wpa_supplicant-wlan0.conf
+		${S}/wpa_supplicant-wlan0.conf > ${WPA_CONF}
+	case "${LEARN_WIFI_HIDDEN}" in
+		1|yes|true|on|YES|TRUE|ON)
+			sed -i '/^}/i\    scan_ssid=1' ${WPA_CONF}
+			;;
+	esac
+	if [ -n "${LEARN_WIFI_KEY_MGMT}" ]; then
+		sed -i "/^}/i\\    key_mgmt=${LEARN_WIFI_KEY_MGMT}" ${WPA_CONF}
+	fi
+	if [ -n "${LEARN_WIFI_IEEE80211W}" ] && [ "${LEARN_WIFI_IEEE80211W}" != "0" ]; then
+		sed -i "/^}/i\\    ieee80211w=${LEARN_WIFI_IEEE80211W}" ${WPA_CONF}
+	fi
+	if [ -n "${LEARN_WIFI_SAE_PWE}" ]; then
+		sed -i "/^}/i\\    sae_pwe=${LEARN_WIFI_SAE_PWE}" ${WPA_CONF}
+	fi
+	chmod 0600 ${WPA_CONF}
 
 	install -d ${D}${systemd_system_unitdir}
 	sed -e 's|@LEARN_WIFI_COUNTRY@|${LEARN_WIFI_COUNTRY}|g' \
