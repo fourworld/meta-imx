@@ -1,1 +1,0 @@
-RDEPENDS:${PN}:remove = "connman connman-tools connman-tests connman-client"
