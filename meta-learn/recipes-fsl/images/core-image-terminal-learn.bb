@@ -96,14 +96,6 @@ IMAGE_FEATURES += " \
 #     ${@bb.utils.contains('DISTRO_FEATURES', 'wayland', 'weston','', d)} \
 # "
 
-# ===== 串口控制台自动登录 root（当前启用） =====
-# serial-autologin-root：配合 empty-root-password，在串口控制台自动登录 root，
-# 上电后无需输入用户名/密码直接进入 shell。
-# 生产镜像有空口令和免登录安全风险，按需保留或注释掉。
-IMAGE_FEATURES += " \
-    serial-autologin-root \
-"
-
 # ===== 可选：SDK 静态库开发包（当前注释，不启用） =====
 # SDKIMAGE_FEATURES 仅影响 bitbake -c populate_sdk 生成的 SDK，
 # 不直接影响普通 rootfs；staticdev-pkgs 让 SDK 包含 .a 静态库开发包。
