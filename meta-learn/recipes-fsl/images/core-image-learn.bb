@@ -11,12 +11,15 @@ DOCKER:mx9-nxp-bsp = ""
 IMAGE_INSTALL:remove = "imx-test"
 
 # ===== 批次 1：基础环境 / U-Boot env（当前最小系统启用） =====
+# auditd：接收内核 audit 记录，避免 kauditd_printk_skb 回退到控制台；
+# auditd.conf 的日志上限由 meta-learn 的 audit_%.bbappend 限制。
 IMAGE_INSTALL += " \
 	u-boot-imx-env \
 	libubootenv \
 	libubootenv-bin \
 	uboot-env \
 	systemd-config \
+	auditd \
 "
 
 # ===== 批次 2：网络调试（按需启用） =====

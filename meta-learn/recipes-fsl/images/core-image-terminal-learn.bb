@@ -112,7 +112,9 @@ IMAGE_FEATURES += " \
 # systemd-config：本项目 recipe，安装看门狗和 NTP 的 systemd drop-in 配置；
 # wifi-config-learn：本项目 WiFi 模板，安装默认 wpa_supplicant 配置
 #   （SSID=name / password=password）、systemd-networkd wlan0 单元，
-#   并启用 wpa_supplicant@wlan0 与 regulatory 服务。
+#   并启用 wpa_supplicant@wlan0 与 regulatory 服务；
+# auditd：接收内核 audit 记录，避免 kauditd_printk_skb 回退到控制台；
+#   auditd.conf 的日志上限由 meta-learn 的 audit_%.bbappend 限制。
 IMAGE_INSTALL += " \
     u-boot-imx-env \
     libubootenv \
@@ -120,6 +122,7 @@ IMAGE_INSTALL += " \
     uboot-env \
     systemd-config \
     wifi-config-learn \
+    auditd \
 "
 
 # ===== 可选：X11/Wayland 图形和 CRRM 条件包（当前注释，不启用） =====
